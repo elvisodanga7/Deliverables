@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Layout Example</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>My Website</h1>
+    <!-- Hamburger Menu Button -->
+    <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Grid Layout -->
+    <section class="content">
+      <article class="card">
+        <img src="https://via.placeholder.com/600x300" alt="Placeholder">
+        <div class="card-body">
+          <h2>Welcome</h2>
+          <p>This is an example of a responsive web page using Flexbox and Grid.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://via.placeholder.com/600x300/4a90e2/ffffff" alt="Placeholder">
+        <div class="card-body">
+          <h2>Our Mission</h2>
+          <p>We build clean and responsive designs with modern CSS techniques.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://via.placeholder.com/600x300/f39c12/ffffff" alt="Placeholder">
+        <div class="card-body">
+          <h2>Get Started</h2>
+          <p>Resize the browser to see how the layout adapts at different breakpoints.</p>
+        </div>
+      </article>
+    </section>
+
+    <aside class="sidebar">
+      <h3>Sidebar</h3>
+      <p>Extra content or links can go here.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 My Website. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript for Hamburger Menu -->
+  <script>
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+
+    toggleBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
