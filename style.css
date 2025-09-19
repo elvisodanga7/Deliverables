@@ -1,0 +1,180 @@
+/* ==============================
+   Base Styles
+================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+/* ==============================
+   Header & Navigation
+================================= */
+header {
+  background: #4a90e2;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  position: relative;
+}
+
+header h1 {
+  margin-bottom: 0.5rem;
+}
+
+/* Hamburger button */
+.menu-toggle {
+  display: none; /* hidden by default */
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: white;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  cursor: pointer;
+}
+
+nav {
+  overflow: hidden;          /* hide content when collapsed */
+  max-height: 0;             /* collapsed by default */
+  transition: max-height 0.4s ease-in-out; /* smooth slide */
+}
+
+nav.active {
+  max-height: 500px; /* enough space for menu items */
+}
+
+nav .nav-links {
+  display: flex; /* FLEXBOX */
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+/* ==============================
+   Main Container (Grid)
+================================= */
+.container {
+  display: grid; /* CSS GRID */
+  grid-template-columns: 3fr 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  align-items: start;
+}
+
+/* Content Section with Cards */
+.content {
+  display: grid; /* GRID inside */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Card Design */
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; /* FLEXBOX inside */
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.card-body h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #eee;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* ==============================
+   Footer
+================================= */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #4a90e2;
+  color: white;
+  margin-top: 1rem;
+}
+
+/* ==============================
+   Responsive Design (Media Queries)
+================================= */
+
+/* Medium screens (tablets) */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 2fr 1fr; /* narrower sidebar */
+  }
+
+  nav .nav-links {
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0;
+  }
+
+  .menu-toggle {
+    display: block; /* show hamburger */
+  }
+
+  nav {
+    background: #357ab7; /* match header */
+  }
+}
+
+/* Small screens (phones) */
+@media (max-width: 480px) {
+  .container {
+    grid-template-columns: 1fr; /* Stack everything */
+  }
+
+  /* Move sidebar below cards */
+  .sidebar {
+    order: 2;
+  }
+
+  .content {
+    order: 1;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .card-body h2 {
+    font-size: 1rem;
+  }
+
+  .card-body p {
+    font-size: 0.9rem;
+  }
+}
